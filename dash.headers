@@ -1,0 +1,15 @@
+HTTP/1.1 307 Temporary Redirect
+x-clerk-auth-reason: dev-browser-missing
+x-clerk-auth-status: signed-out
+x-middleware-rewrite: /dashboard
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+Link: </_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/chunks/%5Broot-of-the-server%5D__1tjse0wfons-y._.css>; rel=preload; as="style"
+location: https://subtle-swine-3494.accounts.dev/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fdashboard
+Cache-Control: no-store
+X-Powered-By: Next.js
+Content-Type: text/html; charset=utf-8
+Date: Tue, 10 Nov 2026 17:00:09 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+

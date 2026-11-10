@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #07110e;
+  --ink-2: #10201a;
+  --panel: #13241d;
+  --line: rgba(231, 242, 234, 0.14);
+  --foam: #e7f2ea;
+  --mist: #a9c3b4;
+  --signal: #d6ff4a;
+  --copper: #e7a27a;
+  --tide: #7fd0c3;
+  --background: var(--ink);
+  --foreground: var(--foam);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-foam: var(--foam);
+  --color-mist: var(--mist);
+  --color-signal: var(--signal);
+  --color-copper: var(--copper);
+  --color-tide: var(--tide);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-newsreader);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--ink);
+  color: var(--foam);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.chart-grid {
+  background-image:
+    linear-gradient(to right, rgba(231, 242, 234, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(231, 242, 234, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.grain {
+  position: relative;
+}
+
+.grain::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: radial-gradient(rgba(231, 242, 234, 0.35) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+}
+
+.ship {
+  animation: steam 18s linear infinite;
+}
+
+.ship-slow {
+  animation-duration: 26s;
+}
+
+.ship-fast {
+  animation-duration: 12s;
+}
+
+@keyframes steam {
+  from {
+    transform: translateX(-12%);
+  }
+  to {
+    transform: translateX(108%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.7s ease both;
+}
+
+.rise-late {
+  animation-delay: 0.12s;
+}
