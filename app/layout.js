@@ -1,5 +1,7 @@
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
+import { Provider } from "react-redux";
+import { store } from "@/redux/store/configuration";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,20 +20,17 @@ const newsreader = Newsreader({
   style: ["normal", "italic"],
 });
 
-export const metadata = {
-  title: "Halyard — Night desk",
-  description: "The night desk for North Atlantic lanes, berths, and the ledger.",
-};
-
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} h-full antialiased`}
     >
-      <ClerkProvider>
-        <body className="min-h-full bg-ink text-foam">{children}</body>
-      </ClerkProvider>
+      <body className="min-h-full bg-[#f4f1ea] font-sans text-[#1c1915]">
+        <ClerkProvider>
+          <Provider store={store}>{children}</Provider>
+        </ClerkProvider>
+      </body>
     </html>
   );
 }
